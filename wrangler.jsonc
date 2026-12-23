@@ -1,0 +1,11 @@
+{
+  // Only files: there is no program on the server.
+  "name": "nahual-site",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  },
+  "routes": [{ "pattern": "nahual.illien.dev", "custom_domain": true }]
+}

@@ -1,0 +1,70 @@
+---
+import '../styles/site.css'
+import first from '../scripts/first.js?raw'
+import { site } from '../site.json'
+import { version } from '../demo.json'
+import { type Lang, type Name, PATHS, TEXT } from '../text.ts'
+import Logo from '../components/Logo.astro'
+import Store from '../components/Store.astro'
+
+interface Props { lang: Lang; page?: Name; title: string; description: string }
+const { lang, page, title, description } = Astro.props
+const t = TEXT[lang]
+const paths = PATHS[lang]
+const other = lang === 'en' ? 'es' : 'en'
+const links = (['formats', 'install', 'privacy'] as const).map((name) => ({ name, href: paths[name], label: t.pages[name] }))
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{title}</title>
+<meta name="description" content={description}>
+{page && <>
+<link rel="canonical" href={site + paths[page]}>
+<link rel="alternate" hreflang="en" href={site + PATHS.en[page]}>
+<link rel="alternate" hreflang="es" href={site + PATHS.es[page]}>
+<link rel="alternate" hreflang="x-default" href={site + PATHS.en[page]}>
+<meta property="og:url" content={site + paths[page]}>
+</>}
+<script is:inline set:html={first} />
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17131f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={`${site}/og-image.png`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">{t.skip}</a>
+<header class="top panel">
+  <a class="brand" href={paths.home} aria-current={page === 'home' ? 'page' : undefined}><Logo /><span>nahual</span></a>
+  <button class="menu" type="button" popovertarget="nav" aria-label={t.menu}><i></i></button>
+  <nav id="nav" popover aria-label={t.menu}>
+    {links.map(({ name, href, label }) => <a href={href} aria-current={page === name ? 'page' : undefined}>{label}</a>)}
+    <a class="lang" href={page ? PATHS[other][page] : PATHS[other].home} lang={other} hreflang={other} data-lang={other}>{t.other}</a>
+  </nav>
+  <Store label={t.add} small />
+</header>
+<main id="content"><slot /></main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href={paths.home}><Logo /><span>nahual</span></a>
+    <p>{t.footer}</p>
+    <nav aria-label="Nahual">{links.map(({ href, label }) => <a class="link" href={href}>{label}</a>)}<a class="link" href={page ? PATHS[other][page] : PATHS[other].home} lang={other} hreflang={other} data-lang={other}>{t.other}</a></nav>
+    <small>{version}</small>
+  </div>
+</footer>
+<script>import '../scripts/site.ts'</script>
+</body>
+</html>

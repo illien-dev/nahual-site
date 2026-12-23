@@ -1,0 +1,15 @@
+---
+import { type Lang, type Name, PATHS } from '../text.ts'
+import Formats from '../views/Formats.astro'
+import Home from '../views/Home.astro'
+import Install from '../views/Install.astro'
+import Privacy from '../views/Privacy.astro'
+
+export const getStaticPaths = () =>
+  (Object.keys(PATHS) as Lang[]).flatMap((lang) =>
+    (Object.keys(PATHS[lang]) as Name[]).map((page) => ({ params: { path: PATHS[lang][page].slice(1, -1) || undefined }, props: { lang, page } })),
+  )
+const { lang, page } = Astro.props
+const View = { home: Home, formats: Formats, install: Install, privacy: Privacy }[page]
+---
+<View lang={lang} />

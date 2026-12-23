@@ -1,0 +1,19 @@
+---
+import Logo from '../components/Logo.astro'
+import Page from '../layouts/Page.astro'
+import { PATHS, TEXT } from '../text.ts'
+const { en, es } = TEXT
+---
+<Page lang="en" title={en.lost.title} description={en.lost.text}>
+  <section class="lost wrap">
+    <Logo class="big" />
+    <div>
+      <h1>{en.lost.title}</h1>
+      <p>{en.lost.text} <a class="link" href={PATHS.en.home}>{en.lost.back}</a></p>
+    </div>
+    <div lang="es">
+      <h2>{es.lost.title}</h2>
+      <p>{es.lost.text} <a class="link" href={PATHS.es.home}>{es.lost.back}</a></p>
+    </div>
+  </section>
+</Page>

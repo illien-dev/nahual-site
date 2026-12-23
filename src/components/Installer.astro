@@ -1,0 +1,18 @@
+---
+import { type Lang, TEXT } from '../text.ts'
+import Logo from './Logo.astro'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = TEXT[lang].install.installer
+---
+<div class="installer panel" data-installer data-close={t.close} data-install={t.install}>
+  <div class="bar"><Logo /><span>{t.title}</span><i></i></div>
+  <Logo class="tile" />
+  <div class="states" aria-live="polite">
+    <div data-state="ready"><strong>{t.ready}</strong><p>{t.readyText[0]}<br>{t.readyText[1]}</p></div>
+    <div data-state="working" hidden><strong>{t.working}</strong></div>
+    <div data-state="done" hidden><strong>{t.done}</strong><p>{t.doneText[0]}<br>{t.doneText[1]}</p></div>
+  </div>
+  <button type="button"><span>{t.install}</span></button>
+  <div class="progress" aria-hidden="true"></div>
+</div>

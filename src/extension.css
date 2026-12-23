@@ -1,0 +1,104 @@
+/* The colors of the brand, in brand/tokens.json. The accent is only a surface: on white it cannot be read, so text and lines use `--strong`. */
+:root,
+:host {
+  --bg: light-dark(#fff, #221d2c);
+  --page: light-dark(#fbf6ef, #17131f);
+  --ink: light-dark(#17131f, #fbf6ef);
+  --mute: light-dark(#645c6e, #b9b0c4);
+  --soft: light-dark(#f6f0e7, #302a3c);
+  --hover: light-dark(#efe6d9, #3a3348);
+  --line: light-dark(#e8dece, #40384e);
+  --edge: light-dark(#d9cdbc, #51485f);
+  --segment: light-dark(#fff, #51485f);
+  --picture: light-dark(#ddd2c3, #51485f);
+  --off: light-dark(#857c90, #7f758e);
+  --accent: #ff9e1b;
+  --accent-hover: #ffb347;
+  --on: #17131f;
+  --tint: light-dark(#ffecd1, #40301f);
+  --strong: light-dark(#8f4a00, #ff9e1b);
+  --error: #b3261e;
+}
+
+.slider {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border-radius: 8px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.slider::before,
+.slider::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+.slider::before {
+  inset: 11px 0;
+  border-radius: 3px;
+  background: linear-gradient(var(--accent) 0 0) 0 / calc(10px + var(--at) * (100% - 20px)) 100% no-repeat var(--edge);
+}
+.slider::after {
+  top: 4px;
+  left: calc(var(--at) * (100% - 20px));
+  width: 20px;
+  height: 20px;
+  border: 6px solid var(--ink);
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+/* Asleep it is a full moon with round eyes. Awake, one half has turned into the animal. */
+.logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 22%;
+  background: var(--accent);
+  fill: var(--on);
+  * {
+    transition: 0.25s ease-out;
+  }
+  circle,
+  .slit {
+    fill: var(--accent);
+    transform-origin: 184px 140px;
+  }
+  .l {
+    translate: 12px -17px;
+  }
+  .r {
+    translate: -12px -17px;
+  }
+  .ear {
+    transform-origin: 238px 145px;
+    scale: 0;
+  }
+  .slit {
+    scale: 1 0;
+  }
+}
+:is(.awake, :is(a, button, .wakes):is(:hover, :focus-visible) > .logo) {
+  .l,
+  .r {
+    translate: 0;
+    transition: 0.35s 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .round {
+    scale: 1 0;
+    transition: 0.14s ease-in;
+  }
+  .ear,
+  .slit {
+    scale: 1;
+    transition: 0.4s 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo * {
+    transition: none !important;
+  }
+}

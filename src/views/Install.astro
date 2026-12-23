@@ -1,0 +1,40 @@
+---
+import Installer from '../components/Installer.astro'
+import Picture from '../components/Picture.astro'
+import Store from '../components/Store.astro'
+import demo from '../demo.json'
+import Page from '../layouts/Page.astro'
+import { type Lang, TEXT } from '../text.ts'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const { install: t, ...all } = TEXT[lang]
+---
+<Page {lang} page="install" title={t.title} description={t.description}>
+  <section class="intro plain wrap">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+  </section>
+  <ol class="steps wrap" role="list" data-live={demo.folder}>
+    <li>
+      <b class="show">1</b>
+      <div><h2 class="show">{t.one.h2}</h2><p class="show">{t.one.text}</p></div>
+      <div class="show"><Store label={all.add} /></div>
+    </li>
+    <li>
+      <b class="show">2</b>
+      <div><h2 class="show">{t.two.h2}</h2><p class="show">{t.two.text}</p></div>
+      <figure class="show"><Picture name="rabbit.jpg" alt={all.home.alts.rabbit} /></figure>
+    </li>
+    <li>
+      <b class="show">3</b>
+      <div>
+        <h2 class="show">{t.three.h2}</h2>
+        <p class="show">{t.three.text}</p>
+        <ul class="show">{t.three.facts.map((fact) => <li>{fact}</li>)}</ul>
+        <p class="hint show">{t.three.warning}</p>
+      </div>
+      <figure class="show"><Installer {lang} /><figcaption>{t.three.try}</figcaption></figure>
+    </li>
+  </ol>
+</Page>
+<script>import '../scripts/live.ts'</script>

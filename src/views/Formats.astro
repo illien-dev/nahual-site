@@ -1,0 +1,40 @@
+---
+import Logo from '../components/Logo.astro'
+import Store from '../components/Store.astro'
+import demo from '../demo.json'
+import Page from '../layouts/Page.astro'
+import { type Lang, TEXT } from '../text.ts'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const { formats: t, ...all } = TEXT[lang]
+---
+<Page {lang} page="formats" title={t.title} description={t.description}>
+  <section class="intro wrap" data-live={demo.folder}>
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <img class="picture" src="/art/jaguar.avif" alt={all.home.alts.jaguar} width="1200" height="800" draggable="false" fetchpriority="high">
+  </section>
+  <section class="field night">
+    <ol class="sky wrap" role="list" data-weights={demo.folder} data-working={t.working} data-failed={t.failed}>
+      {['WebP', 'AVIF', 'JPG', 'GIF', 'PNG', 'ICO', 'TIFF', 'BMP'].map((fmt) => (
+        <li class="wakes" data-fmt={fmt}><Logo class="moon" /><strong>{fmt}</strong><output>{t.waiting}</output></li>
+      ))}
+    </ol>
+  </section>
+  <dl class="uses wrap">
+    {Object.entries(t.uses).map(([fmt, use]) => (
+      <div class="show">
+        <dt>{fmt}</dt>
+        <dd>{use}</dd>
+        <dd class:list={['how', { alone: fmt === 'PNG' || fmt === 'SVG' }]}>{fmt === 'PNG' || fmt === 'SVG' ? t.clipboard : t.helper}</dd>
+      </div>
+    ))}
+  </dl>
+  <section class="after wrap">
+    <h2 class="show">{t.keep}</h2>
+    <p class="show">{t.note}</p>
+    <div class="show"><Store label={all.addLong} /></div>
+  </section>
+</Page>
+<script>import '../scripts/live.ts'</script>
+<script>import '../scripts/weights.ts'</script>

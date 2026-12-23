@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro'
+import { type Lang, TEXT } from '../text.ts'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const { privacy: t } = TEXT[lang]
+---
+<Page {lang} page="privacy" title={t.title} description={t.description}>
+  <section class="intro plain wrap">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+  </section>
+  <article class="prose wrap">
+    {t.parts.map(([title, text]) => <section><h2 class="show">{title}</h2><p class="show">{text}</p></section>)}
+    <section>
+      <h2 class="show">{t.permissions}</h2>
+      <dl class="show">{t.why.map(([name, why]) => <div><dt>{name}</dt><dd>{why}</dd></div>)}</dl>
+    </section>
+    <p class="hint show">{t.updated}</p>
+  </article>
+</Page>

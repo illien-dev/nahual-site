@@ -1,0 +1,5 @@
+---
+interface Props { class?: string }
+const { class: name } = Astro.props
+---
+<svg class:list={['logo', name]} viewBox="-21 -21 298 298" aria-hidden="true"><g class="l"><path d="M116 243A98 98 0 0 1 116 47Z"/><circle cx="72" cy="140" r="22"/></g><g class="r"><path d="M140 47A98 98 0 0 1 140 243Z"/><path class="ear" d="M140 47A98 98 0 0 1 170.8 52C184.1 56.4 191 58.1 203 45.8L224.3 24A8 8 0 0 1 238 29.6V145Z"/><circle class="round" cx="184" cy="140" r="22"/><path class="slit" d="M184 108A41.6 41.6 0 0 1 184 172A41.6 41.6 0 0 1 184 108Z"/></g></svg>

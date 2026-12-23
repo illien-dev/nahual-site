@@ -1,0 +1,119 @@
+---
+import Installer from '../components/Installer.astro'
+import Logo from '../components/Logo.astro'
+import Picture from '../components/Picture.astro'
+import Store from '../components/Store.astro'
+import demo from '../demo.json'
+import Page from '../layouts/Page.astro'
+import { type Lang, PATHS, TEXT } from '../text.ts'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const { home: t, ...all } = TEXT[lang]
+const paths = PATHS[lang]
+const w = t.weigh
+---
+<Page {lang} page="home" title={t.title} description={t.description}>
+  <link slot="head" rel="preload" href="/art/jaguar.avif" as="image" type="image/avif" fetchpriority="high">
+  <section class="hero wrap" data-live={demo.folder}>
+    <h1>{t.h1}</h1>
+    <div class="lede">
+      <p>{t.lede}</p>
+      <Store label={all.add} />
+    </div>
+    <div class="stage" data-stage>
+      <Picture name="jaguar.avif" alt={t.alts.jaguar} first />
+      <Picture name="axolotl.png" alt={t.alts.axolotl} class="clear" first />
+      <Picture name="rabbit.jpg" alt={t.alts.rabbit} first />
+    </div>
+    <div class="folder panel" data-folder data-empty={t.clear} data-save={t.download}>
+      <header>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6A2 2 0 0 1 4.500 4H7.600L9.600 6.200H15.500A2 2 0 0 1 17.500 8.200V14A2 2 0 0 1 15.500 16H4.500A2 2 0 0 1 2.500 14Z"/></svg>
+        <h2>{t.folder}</h2>
+        <button type="button" data-clear hidden>{t.clear}</button>
+      </header>
+      <ul aria-label={t.folder} role="list"></ul>
+      <div class="empty">
+        <Logo />
+        <p>{t.empty}</p>
+        <button type="button" data-play hidden><i></i><span>{t.play}</span></button>
+      </div>
+      <p class="note" data-real={t.real}>{t.note}</p>
+    </div>
+  </section>
+
+  <section class="truth wrap">
+    <figure class="show">
+      <Picture name="tecolote.jpg" alt={t.alts.owl} />
+    </figure>
+    <div>
+      <h2 class="show">{t.truth.h2}</h2>
+      <p class="show">{t.truth.text}</p>
+      <dl class="show">
+        <div><dt>{t.truth.name}</dt><dd>tecolote<s>.jpg</s></dd></div>
+        <div><dt>{t.truth.inside}</dt><dd><b>WebP</b></dd></div>
+      </dl>
+      <p class="hint show">{t.truth.hint}</p>
+    </div>
+  </section>
+
+  <section class="field night">
+    <div class="weigh wrap" data-compare={demo.folder} data-less={w.less} data-more={w.more} data-same={w.same} data-failed={w.failed} data-quality={w.quality}>
+      <h2 class="show">{w.h2}</h2>
+      <p class="show">{w.text}</p>
+      <div class="split show">
+        <img src="/art/rabbit.jpg" alt={t.alts.rabbit} width="1200" height="800" loading="lazy" draggable="false" data-result>
+        <div class="before"><img src="/art/rabbit.jpg" alt="" width="1200" height="800" loading="lazy" draggable="false"></div>
+        <span class="tag">JPG</span>
+        <span class="tag right" data-tag>WebP</span>
+        <div class="line" role="slider" tabindex="0" aria-label={w.line} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+      </div>
+      <div class="controls panel show">
+        <div class="segments" role="group" aria-label={w.format}>
+          {['WebP', 'AVIF', 'JPG', 'PNG'].map((fmt, i) => <button type="button" aria-pressed={String(!i)}>{fmt}</button>)}
+        </div>
+        <div class="quality"><span>{w.quality}</span><output>85</output><div data-slider></div></div>
+        <p class="weight" aria-live="polite"><strong data-size>80 KB</strong><span data-ratio>{w.original}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field bright">
+    <div class="settings wrap">
+      <div>
+        <h2 class="show">{t.settings.h2}</h2>
+        <p class="show">{t.settings.text}</p>
+        <p class="hint show">{t.settings.hint}</p>
+      </div>
+      <div class="popup show"><iframe data-settings={`${demo.folder}popup.html`} title={t.settings.frame}></iframe></div>
+      <figure class="show"><Picture name="serpent.svg" alt={t.alts.serpent} /></figure>
+    </div>
+  </section>
+
+  <section class="last wrap">
+    <div class="helper">
+      <div>
+        <h2 class="show">{t.helper.h2}</h2>
+        <p class="show">{t.helper.text}</p>
+        <p class="show"><a class="link" href={paths.install}>{t.helper.link}</a></p>
+      </div>
+      <div class="show"><Installer {lang} /></div>
+    </div>
+    <div class="private">
+      <h2 class="show">{t.private.h2}</h2>
+      <div class="show">
+        <p>{t.private.text}</p>
+        <p><a class="link" href={paths.privacy}>{t.private.link}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="end wrap">
+    <Logo class="big" />
+    <h2 class="show">{t.end}</h2>
+    <div class="show"><Store label={all.addLong} /></div>
+    <p class="show">{all.works}</p>
+  </section>
+</Page>
+<script>import '../scripts/live.ts'</script>
+<script>import '../scripts/compare.ts'</script>

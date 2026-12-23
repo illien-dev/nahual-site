@@ -1,0 +1,7 @@
+---
+import { store } from '../site.json'
+import Logo from './Logo.astro'
+interface Props { label: string; small?: boolean }
+const { label, small } = Astro.props
+---
+<a class:list={['store', { small }]} href={store}><Logo /><span>{label}</span></a>
