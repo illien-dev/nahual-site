@@ -138,7 +138,6 @@ function browser() {
         const blob = await (await fetch(url)).blob()
         const extension = filename.split('.').pop()!
         put(blob, FORMATS[extension]!, filename, 'save')
-        if (demo.quiet) return 1
         const link = document.createElement('a')
         link.href = url
         link.download = filename
@@ -176,24 +175,19 @@ function browser() {
     },
     /** The inside of the button. */
     root: undefined as ShadowRoot | undefined,
-    /** While the example plays by itself, nothing touches the clipboard or the downloads of the person. */
-    quiet: false,
     clipboard: {
       /** The page also shows what it copied, even when the browser does not let it use the clipboard. */
       async write(items: ClipboardItem[]) {
         const [type] = items[0]!.types
         const fmt = type === 'image/svg+xml' ? 'SVG' : 'PNG'
         const blob = await items[0]!.getType(type!)
-        if (!demo.quiet) await navigator.clipboard?.write(items).catch(() => {})
+        await navigator.clipboard?.write(items).catch(() => {})
         put(blob, fmt, fileName(last.name, fmt), 'copy')
       },
     },
     command: (op: string) => commands.fire(op, tab),
     /** The real extension is here too: two buttons on each image would only confuse. */
-    async leave() {
-      await chrome.storage.sync.set({ off: [location.hostname] })
-      tell('real')
-    },
+    leave: () => chrome.storage.sync.set({ off: [location.hostname] }),
   }
 }
 

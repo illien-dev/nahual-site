@@ -5,6 +5,7 @@ import { site } from '../site.json'
 import { version } from '../demo.json'
 import { type Lang, type Name, PATHS, TEXT } from '../text.ts'
 import Logo from '../components/Logo.astro'
+import Still from '../components/Still.astro'
 import Store from '../components/Store.astro'
 
 interface Props { lang: Lang; page?: Name; title: string; description: string }
@@ -46,6 +47,11 @@ const links = (['formats', 'install', 'privacy'] as const).map((name) => ({ name
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<canvas class="dots" aria-hidden="true"></canvas>
+<svg class="art" aria-hidden="true">
+  <symbol id="chrome" viewBox="0 0 48 48"><path d="M24 12H44.7812A23.994 23.994 0 0 0 3.2173 12.0029L13.6079 30L13.6172 29.9976A11.9852 11.9852 0 0 1 24 12Z" fill="#EA4335"/><path d="M34.3913 30.0029L24.0007 48A23.994 23.994 0 0 0 44.78 12.0031H23.9989L23.9964 12.0124A11.985 11.985 0 0 1 34.3913 30.0029Z" fill="#FBBC04"/><path d="M13.6086 30.0031L3.218 12.006A23.994 23.994 0 0 0 24.0025 48L34.3931 30.0029L34.3864 29.9961A11.9852 11.9852 0 0 1 13.6087 30.0031Z" fill="#34A853"/><circle cx="24" cy="24" r="12" fill="#fff"/><circle cx="24" cy="24" r="9.5" fill="#1A73E8"/></symbol>
+  <symbol id="pointer" viewBox="0 0 30 34"><path d="M3 2L25 18.5L15 20.2L20.5 30L16 32.3L10.7 22.3L3 29Z" fill="#17131F" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+</svg>
 <a class="skip" href="#content">{t.skip}</a>
 <header class="top panel">
   <a class="brand" href={paths.home} aria-current={page === 'home' ? 'page' : undefined}><Logo /><span>nahual</span></a>
@@ -61,7 +67,7 @@ const links = (['formats', 'install', 'privacy'] as const).map((name) => ({ name
   <div class="wrap">
     <a class="brand" href={paths.home}><Logo /><span>nahual</span></a>
     <p>{t.footer}</p>
-    <nav aria-label="Nahual">{links.map(({ href, label }) => <a class="link" href={href}>{label}</a>)}<a class="link" href={page ? PATHS[other][page] : PATHS[other].home} lang={other} hreflang={other} data-lang={other}>{t.other}</a></nav>
+    <nav aria-label="Nahual">{links.map(({ href, label }) => <a class="link" href={href}>{label}</a>)}<a class="link" href={page ? PATHS[other][page] : PATHS[other].home} lang={other} hreflang={other} data-lang={other}>{t.other}</a><Still {lang} /></nav>
     <small>{version}</small>
   </div>
 </footer>

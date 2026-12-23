@@ -1,0 +1,10 @@
+---
+/** The drawings that move, once in the page. `<use>` puts them anywhere, and `site.css` has their blinks and ears, and the snow that falls over them. */
+interface Props { names: ('fox' | 'owl' | 'hare' | 'cat')[] }
+const files = import.meta.glob<string>('../../art/*.svg', { query: '?raw', import: 'default', eager: true })
+const symbols = Astro.props.names.map((name) => {
+  const [, box, body] = /viewBox="([^"]+)">([\s\S]+)<\/svg>/.exec(files[`../../art/${name}.svg`]!)!
+  return `<symbol id="${name}" viewBox="${box}" preserveAspectRatio="xMidYMid slice">${body!.replace(/<g class="snow.*?<\/g>/s, '').replaceAll('\n', '')}</symbol>`
+})
+---
+<svg class="art" aria-hidden="true" set:html={symbols.join('')} />

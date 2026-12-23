@@ -1,7 +1,6 @@
 ---
 import { store } from '../site.json'
-import Logo from './Logo.astro'
 interface Props { label: string; small?: boolean }
 const { label, small } = Astro.props
 ---
-<a class:list={['store', { small }]} href={store}><Logo /><span>{label}</span></a>
+<a class:list={['store', { small }]} href={store}><i><svg aria-hidden="true"><use href="#chrome"/></svg></i><span>{label}</span></a>

@@ -6,6 +6,9 @@
     chosen = localStorage.lang
   } catch {}
   if (other && root.lang === 'en' && (chosen || navigator.language).startsWith('es')) location.replace(new URL(other.href).pathname + location.hash)
+  try {
+    if (sessionStorage.still) root.classList.add('still')
+  } catch {}
   // The new page opens from the place that was pressed.
   addEventListener('pagereveal', (event) => {
     if (!event.viewTransition) return
