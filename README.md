@@ -16,9 +16,14 @@ npm test          # needs the other repository around it, for Playwright and its
 
 `src/site.json` has the address of the site and the page of the Chrome Web Store that every "Add to browser" button opens. The address is also in `wrangler.jsonc` and `public/robots.txt`.
 
-## Publishing on Cloudflare
+## Publishing
 
-Connect this repository in Workers & Pages with `npm run build` as the build command and `npx wrangler deploy` as the deploy command. `wrangler.jsonc` says the rest, the domain included.
+Cloudflare builds this repository by itself (Workers & Pages, `nahual-site`):
+
+- A pull request is built and checked, and nothing is published.
+- When it is merged into `main`, the site is built again and published at <https://nahual.illien.dev> in about a minute.
+
+`wrangler.jsonc` has the domain, and `.node-version` a version of Node that Cloudflare has ready. A change in the extension reaches the site through a pull request here too, with the result of `npm run sync`.
 
 ## How the demo works
 
