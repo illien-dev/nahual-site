@@ -1331,8 +1331,8 @@ g.ear {
 .big {
   width: clamp(160px, 22vw, 300px);
   height: auto;
-  circle,
-  .slit {
+  /* Not the eyes themselves: the right one has a delay to open, and it would also wait to follow the pointer. */
+  .look {
     translate: var(--look, 0);
   }
 }
