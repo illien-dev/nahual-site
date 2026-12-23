@@ -1,0 +1,12 @@
+---
+/** The signs of the button, as in the extension. */
+const SHAPES = {
+  copy: [1.6, 'M9.5 7h5A2.5 2.5 0 0 1 17 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 14.5v-5A2.5 2.5 0 0 1 9.5 7ZM13 4.6A2 2 0 0 0 11.2 3.5H5.5a2 2 0 0 0-2 2v5.7A2 2 0 0 0 4.6 13'],
+  save: [1.6, 'M10 3.5v9M6.4 9.2 10 12.8l3.6-3.6M4 16.5h12'],
+  more: [1.9, 'm5 7.7 5 4.8 5-4.8'],
+  check: [2, 'm4.5 10.5 3.6 3.6 7.4-8'],
+} as const
+interface Props { name: keyof typeof SHAPES }
+const [width, d] = SHAPES[Astro.props.name]
+---
+<svg class="icon" viewBox="0 0 20 20" stroke-width={width} aria-hidden="true"><path {d}/></svg>

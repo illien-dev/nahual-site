@@ -1,4 +1,7 @@
 /** What every page does. */
+import './dots.ts'
+import { moves } from './motion.ts'
+
 const all = <T extends Element>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)]
 
 for (const link of all<HTMLAnchorElement>('[data-lang]'))
@@ -28,7 +31,7 @@ if (big) {
     big.classList.toggle('awake', near)
   }, { threshold: 0.6 }).observe(big)
   addEventListener('pointermove', ({ clientX, clientY }) => {
-    if (!near || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!near || !moves()) return
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {
       const { left, top, width, height } = big.getBoundingClientRect()

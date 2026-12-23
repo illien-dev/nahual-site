@@ -26,21 +26,22 @@ Desktop browsers with Chromium 157 or later: Chrome, Brave, Edge. Formats: PNG, 
 - An animated GIF converted to another format keeps its first frame.
 - English by default, Spanish when the browser is in Spanish, and it can be changed.
 - The helper is not signed yet, so Windows may show a warning.
-- Not published in the Chrome Web Store yet. The site is not public until it is.
+- Not published in the Chrome Web Store yet, so the button of the site leads to a provisional address.
 
 ## Brand Commitments
 - Name Nahual, wordmark in lower case. Logo, palette and motion of `../brand/` (cempasúchil, obsidiana, papel). Cempasúchil is a surface, never text or lines on a light ground.
 - The logo changes shape: asleep it is a full moon, awake one half has turned into the animal.
 - The person asked for a clean and simple design that focuses on the extension itself, with their reference of dark floating panels on a flat field; for motion everywhere, in and out; for no generic controls; and for the smallest and fastest site possible.
+- They also asked for an example that never stops and is the same for everyone, for a background that moves (they chose the dots), and for less of a Mexican look: forest animals, and nothing that recalls the Day of the Dead.
 
 ## Evidence on Hand
-- The extension itself, which runs in the page (`demo/`).
+- The extension itself, which runs on some pictures of the page (`demo/`).
 - Measurements in `../docs/performance.md`.
 - No users, reviews, ratings or press yet: never write any.
 
 ## Product Principles
 1. Show it working before explaining it.
-2. Every number on the page is measured.
+2. Every number on the page is measured, also those of the drawn example.
 3. What the demo does differently from the extension is said next to it.
 4. Nothing is loaded before it is needed.
 

@@ -1,0 +1,8 @@
+---
+/** Stops and starts everything that moves by itself. */
+import { type Lang, TEXT } from '../text.ts'
+interface Props { lang: Lang; icon?: boolean }
+const { lang, icon } = Astro.props
+const { stop, start } = TEXT[lang].motion
+---
+<button class:list={['still-button', icon ? 'icon-only' : 'link']} type="button" data-still={start} data-moving={stop} aria-label={icon && stop}>{icon ? <i></i> : stop}</button>

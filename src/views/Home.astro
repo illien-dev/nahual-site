@@ -1,10 +1,13 @@
 ---
+import Example from '../components/Example.astro'
 import Installer from '../components/Installer.astro'
 import Logo from '../components/Logo.astro'
 import Picture from '../components/Picture.astro'
+import Settings from '../components/Settings.astro'
 import Store from '../components/Store.astro'
 import demo from '../demo.json'
 import Page from '../layouts/Page.astro'
+import sizes from '../sizes.json'
 import { type Lang, PATHS, TEXT } from '../text.ts'
 
 interface Props { lang: Lang }
@@ -14,43 +17,26 @@ const paths = PATHS[lang]
 const w = t.weigh
 ---
 <Page {lang} page="home" title={t.title} description={t.description}>
-  <link slot="head" rel="preload" href="/art/jaguar.avif" as="image" type="image/avif" fetchpriority="high">
-  <section class="hero wrap" data-live={demo.folder}>
+  <section class="hero wrap">
+    <i class="face"></i>
     <h1>{t.h1}</h1>
     <div class="lede">
       <p>{t.lede}</p>
       <Store label={all.add} />
+      <p class="hint">{all.works}</p>
     </div>
-    <div class="stage" data-stage>
-      <Picture name="jaguar.avif" alt={t.alts.jaguar} first />
-      <Picture name="axolotl.png" alt={t.alts.axolotl} class="clear" first />
-      <Picture name="rabbit.jpg" alt={t.alts.rabbit} first />
-    </div>
-    <div class="folder panel" data-folder data-empty={t.clear} data-save={t.download}>
-      <header>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6A2 2 0 0 1 4.500 4H7.600L9.600 6.200H15.500A2 2 0 0 1 17.500 8.200V14A2 2 0 0 1 15.500 16H4.500A2 2 0 0 1 2.500 14Z"/></svg>
-        <h2>{t.folder}</h2>
-        <button type="button" data-clear hidden>{t.clear}</button>
-      </header>
-      <ul aria-label={t.folder} role="list"></ul>
-      <div class="empty">
-        <Logo />
-        <p>{t.empty}</p>
-        <button type="button" data-play hidden><i></i><span>{t.play}</span></button>
-      </div>
-      <p class="note" data-real={t.real}>{t.note}</p>
-    </div>
+    <Example {lang} />
   </section>
 
-  <section class="truth wrap">
+  <section class="truth wrap" data-live={demo.folder}>
     <figure class="show">
-      <Picture name="tecolote.jpg" alt={t.alts.owl} />
+      <Picture name="raccoon.jpg" alt={t.alts.raccoon} />
     </figure>
     <div>
       <h2 class="show">{t.truth.h2}</h2>
       <p class="show">{t.truth.text}</p>
       <dl class="show">
-        <div><dt>{t.truth.name}</dt><dd>tecolote<s>.jpg</s></dd></div>
+        <div><dt>{t.truth.name}</dt><dd>raccoon<s>.jpg</s></dd></div>
         <div><dt>{t.truth.inside}</dt><dd><b>WebP</b></dd></div>
       </dl>
       <p class="hint show">{t.truth.hint}</p>
@@ -62,8 +48,8 @@ const w = t.weigh
       <h2 class="show">{w.h2}</h2>
       <p class="show">{w.text}</p>
       <div class="split show">
-        <img src="/art/rabbit.jpg" alt={t.alts.rabbit} width="1200" height="800" loading="lazy" draggable="false" data-result>
-        <div class="before"><img src="/art/rabbit.jpg" alt="" width="1200" height="800" loading="lazy" draggable="false"></div>
+        <img src="/art/owl.jpg" alt={t.alts.owl} width="1200" height="860" loading="lazy" draggable="false" data-result>
+        <div class="before"><img src="/art/owl.jpg" alt="" width="1200" height="860" loading="lazy" draggable="false"></div>
         <span class="tag">JPG</span>
         <span class="tag right" data-tag>WebP</span>
         <div class="line" role="slider" tabindex="0" aria-label={w.line} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
@@ -73,21 +59,13 @@ const w = t.weigh
           {['WebP', 'AVIF', 'JPG', 'PNG'].map((fmt, i) => <button type="button" aria-pressed={String(!i)}>{fmt}</button>)}
         </div>
         <div class="quality"><span>{w.quality}</span><output>85</output><div data-slider></div></div>
-        <p class="weight" aria-live="polite"><strong data-size>80 KB</strong><span data-ratio>{w.original}</span></p>
+        <p class="weight" aria-live="polite"><strong data-size>{Math.round(sizes['owl.jpg'] / 1000)} KB</strong><span data-ratio>{w.original}</span></p>
       </div>
     </div>
   </section>
 
   <section class="field bright">
-    <div class="settings wrap">
-      <div>
-        <h2 class="show">{t.settings.h2}</h2>
-        <p class="show">{t.settings.text}</p>
-        <p class="hint show">{t.settings.hint}</p>
-      </div>
-      <div class="popup show"><iframe data-settings={`${demo.folder}popup/`} title={t.settings.frame}></iframe></div>
-      <figure class="show"><Picture name="serpent.svg" alt={t.alts.serpent} /></figure>
-    </div>
+    <Settings {lang} />
   </section>
 
   <section class="last wrap">
@@ -115,5 +93,6 @@ const w = t.weigh
     <p class="show">{all.works}</p>
   </section>
 </Page>
+<script>import '../scripts/loop.ts'</script>
 <script>import '../scripts/live.ts'</script>
 <script>import '../scripts/compare.ts'</script>

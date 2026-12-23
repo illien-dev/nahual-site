@@ -14,7 +14,7 @@ npm test          # needs the other repository around it, for Playwright and its
 
 ## Two lines to know
 
-`src/site.json` has the address of the site and the page of the Chrome Web Store that every "Add to browser" button opens. The address is also in `wrangler.jsonc` and `public/robots.txt`.
+`src/site.json` has the address of the site and the page of the Chrome Web Store that every "Add to Chrome" button opens. The address is also in `wrangler.jsonc` and `public/robots.txt`.
 
 ## Publishing
 
@@ -27,11 +27,13 @@ Cloudflare builds this repository by itself (Workers & Pages, `nahual-site`):
 
 ## How the demo works
 
-The buttons, the panel, the settings and the converter are those of the extension. `scripts/sync.mjs` packs them from `../extension/src`, and `demo/browser.ts` plays the part of the browser: messages, settings, downloads and the clipboard. The result is committed in `public/demo/`, in a folder named after its content.
+The first screen and the settings are drawings that play by themselves (`Example.astro`, `Settings.astro`, `loop.ts`), always the same, also for who already has the extension. The weights they show are in `src/sizes.json`, and a test checks them against the converter.
+
+On the pictures of the rest of the pages, the buttons, the panel and the converter are those of the extension. `scripts/sync.mjs` packs them from `../extension/src`, and `demo/browser.ts` plays the part of the browser: messages, settings, downloads and the clipboard. The result is committed in `public/demo/`, in a folder named after its content.
 
 What is different from the extension, and only here:
 
-- What is copied also lands in the folder of the page. PNG and SVG go to the clipboard too, except while the example plays by itself.
+- What is copied shows up in a corner of the page. Only PNG and SVG go to the clipboard.
 - A PNG for the clipboard is compressed, because here it becomes a file.
 - A finger counts as the pointer.
 - If the person already has the extension, the demo leaves and the buttons are theirs.
@@ -42,7 +44,7 @@ Nothing of it is requested until the page has finished loading, and the converte
 
 - **Subject.** The extension is the page. Text says what cannot be tried.
 - **World.** That of the brand: papel, obsidiana and cempasúchil in flat fields, with dark pieces of the product on top. Colors, slider and logo come from the extension (`src/extension.css`, written by the sync). Titles in Outfit, everything else in the letter of the system.
-- **Movement.** One idea, the moon that changes shape: the logo wakes when something happens, buttons fill from their logo, and each page opens as a circle from where it was pressed. Pieces come and go with the scroll through CSS alone, and everything is visible without movement and without scripts.
-- **Pictures.** Drawn for the site in `art/draw.py`. `node scripts/art.mjs` turns each into a different format. `tecolote.jpg` is a WebP on purpose.
+- **Movement.** One idea, the moon that changes shape: the logo wakes when something happens, the dots behind the page grow into a moon that turns into one animal after another (`dots.ts`, on the graphics card), and each page opens as a circle from where it was pressed. Pieces come and go with the scroll through CSS alone. Everything is visible without movement and without scripts, what nobody sees rests, and a button stops it all.
+- **Pictures.** Forest animals drawn for the site in `art/`. In the examples they are in the page and move; `node scripts/art.mjs` turns the others into files, each in a different format. `raccoon.jpg` is a WebP on purpose. After changing one, the test of the weights says the new ones for `src/sizes.json`.
 
 The letter is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the [SIL Open Font License](public/fonts/OFL.txt), cut to the letters of English and Spanish.

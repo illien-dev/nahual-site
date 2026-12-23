@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'jaguar.avif' | 'axolotl.png' | 'rabbit.jpg' | 'tecolote.jpg' | 'serpent.svg'; alt: string; class?: string; first?: boolean }
-const { name, alt, class: extra, first } = Astro.props
+interface Props { name: 'fox.avif' | 'owl.jpg' | 'hare.webp' | 'raccoon.jpg'; alt: string }
+const { name, alt } = Astro.props
 ---
-<img class:list={['picture', extra]} src={`/art/${name}`} {alt} width="1200" height="800" draggable="false" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async">
+<img class="picture" src={`/art/${name}`} {alt} width="1200" height="860" draggable="false" loading="lazy" decoding="async">

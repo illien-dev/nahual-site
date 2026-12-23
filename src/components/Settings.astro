@@ -1,0 +1,28 @@
+---
+/** What the settings do, on a picture: it plays by itself until somebody chooses. `loop.ts` moves it. */
+import { type Lang, TEXT } from '../text.ts'
+import Art from './Art.astro'
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+interface Props { lang: Lang }
+const { home: { alts, settings: t, example } } = TEXT[Astro.props.lang]
+---
+<div class="settings wrap" data-settings>
+  <Art names={['cat']} />
+  <div>
+    <h2 class="show">{t.h2}</h2>
+    <p class="show">{t.text}</p>
+  </div>
+  <div class="popup panel show">
+    <div class="site"><Logo class="awake" /><p><b>{t.on}</b><span>example.com</span></p><i aria-hidden="true"></i></div>
+    <div role="group" aria-label={t.copy}><b>{t.copy}</b><div class="grid">{['PNG', 'JPG', 'WebP', 'AVIF'].map((fmt) => <button class="choice" type="button" data-fmt={fmt} aria-pressed={String(fmt === 'PNG')}>{fmt}</button>)}</div></div>
+    <div role="group" aria-label={t.place}><b>{t.place}</b><div class="grid">{t.corners.map(([corner, name]) => <button class="corner" type="button" data-corner={corner} aria-label={name} aria-pressed={String(corner === 'tr')}><span><i></i></span></button>)}</div></div>
+    <div class="least"><b>{t.least}</b><b>48 px</b><i></i></div>
+    <div class="keys"><p><kbd>Alt</kbd><kbd>C</kbd>{example.copy}</p><p><kbd>Alt</kbd><kbd>S</kbd>{example.save}</p></div>
+  </div>
+  <div class="photo show">
+    <svg data-pic="cat" role="img" aria-label={alts.cat}><use href="#cat"/></svg>
+    <div class="bar" aria-hidden="true"><div class="pill"><span><Icon name="copy" /><span data-now>PNG</span></span><span><Icon name="more" /></span></div></div>
+  </div>
+  <svg class="pointer" data-pointer viewBox="0 0 30 34" aria-hidden="true"><use href="#pointer"/></svg>
+</div>

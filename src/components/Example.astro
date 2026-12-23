@@ -1,0 +1,51 @@
+---
+/** The extension at work, drawn: the same for everyone, also without scripts and for who already has it. `loop.ts` moves it. */
+import sizes from '../sizes.json'
+import { type Lang, TEXT } from '../text.ts'
+import Art from './Art.astro'
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+import Still from './Still.astro'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const { home: { alts, example: t } } = TEXT[lang]
+const kb = (name: keyof typeof sizes) => `${Math.max(1, Math.round(sizes[name] / 1000))} KB`
+const files = ([['hare', 'PNG'], ['fox', 'ICO'], ['owl', 'PNG'], ['fox', 'WebP']] as const).map(([pic, fmt]) => ({ pic, fmt, key: `${pic}.${fmt.toLowerCase()}` as keyof typeof sizes }))
+const most = Math.max(...files.map(({ key }) => sizes[key]))
+---
+<div class="example" data-example>
+  <Art names={['fox', 'owl', 'hare']} />
+  <div class="pics">
+    {(['fox', 'owl', 'hare'] as const).map((pic) => <div class:list={{ snow: pic !== 'hare' }}><svg data-pic={pic} role="img" aria-label={alts[pic]}><use href={`#${pic}`}/></svg></div>)}
+  </div>
+  <div class="folder panel">
+    <header>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6A2 2 0 0 1 4.5 4H7.6L9.6 6.2H15.5A2 2 0 0 1 17.5 8.2V14A2 2 0 0 1 15.5 16H4.5A2 2 0 0 1 2.5 14Z"/></svg>
+      <h2>{t.folder}</h2>
+      <Still {lang} icon />
+    </header>
+    <ul class="files" role="list">
+      {files.map(({ pic, fmt, key }) => (
+        <li data-file={`${pic} ${fmt}`}>
+          <svg aria-hidden="true"><use href={`#${pic}`}/></svg>
+          <span>{t.names[pic]}.{fmt.toLowerCase()}</span><small>{kb(key)}</small>
+          <svg class="share" aria-hidden="true"><rect width={`${Math.round((sizes[key] / most) * 100)}%`} height="4" rx="2"/></svg><b>{fmt}</b>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{t.note}</p>
+  </div>
+  <div class="floats" aria-hidden="true">
+    <div class="bar" data-bar><span class="original">{t.original} <b>AVIF</b></span><div class="pill"><span data-do="copy"><Icon name="copy" />PNG</span><span data-do="save"><Icon name="save" />PNG</span><span data-do="more"><Icon name="more" /></span></div></div>
+    <div class="done" data-done><Icon name="check" /><span></span></div>
+    <div class="options" data-options>
+      <div class="line-up"><Logo class="awake" /><span>{t.original} <b>AVIF</b></span><small>1200 × 860 · {kb('fox.avif')}</small></div>
+      <div class="grid">{['PNG', 'JPG', 'WebP', 'AVIF', 'GIF', 'TIFF', 'BMP', 'ICO'].map((fmt) => <span class="choice" data-fmt={fmt}>{fmt}</span>)}</div>
+      <div class="line-up size"><b></b><span></span></div>
+      <div class="line-up actions"><span data-do="go"></span><span>{t.save}</span></div>
+    </div>
+    <svg class="flying" data-flying><use/></svg>
+    <svg class="pointer" data-pointer viewBox="0 0 30 34"><use href="#pointer"/></svg>
+  </div>
+  <script type="application/json" set:html={JSON.stringify({ copied: t.copied, saved: t.saved, copy: t.copy, choices: { PNG: [kb('fox.png'), t.lossless], WebP: [kb('fox.webp'), t.quality], ICO: [kb('fox.ico'), t.ico] } })} />
+</div>
