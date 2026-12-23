@@ -74,8 +74,9 @@
     translate: -12px -17px;
   }
   .ear {
-    transform-origin: 238px 145px;
-    scale: 0;
+    /* From the center of the moon, which hides it whole at this size: it comes out of the face. */
+    transform-origin: 140px 145px;
+    scale: 0.63;
   }
   .slit {
     scale: 1 0;
