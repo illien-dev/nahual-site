@@ -82,6 +82,46 @@ test('without animations everything is there and still', async ({ page }) => {
   }
 })
 
+test('the figure of the background changes, also without a graphics card', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext as (...args: unknown[]) => unknown
+    Object.assign(HTMLCanvasElement.prototype, { getContext(...args: unknown[]) { return args[0] === 'webgl' ? null : get.apply(this, args) } })
+  })
+  const drawing = () => page.locator('.figure').evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  for (const path of ['/', '/install/', '/privacy/']) {
+    await page.goto(path)
+    await expect(page.locator('.figure'), path).toBeVisible()
+    const before = await drawing()
+    await expect.poll(drawing, path).not.toBe(before)
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('.figure')).toBeVisible()
+  const before = await drawing()
+  expect(before.length, 'it is there, and still').toBeGreaterThan(3000)
+  await page.waitForTimeout(500)
+  expect(await drawing()).toBe(before)
+})
+
+for (const width of [1200, 1440, 1920])
+  test(`nothing covers the eyes of the figure at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const path of ['/', '/es/']) {
+      await page.goto(path)
+      await page.waitForTimeout(1200)
+      const over = await page.evaluate(() => {
+        const { x, y, width } = document.querySelector('.face')!.getBoundingClientRect()
+        const [cx, cy, r] = [x + width / 2, y + width / 2, width / 2]
+        const eyes = { left: cx - r * 0.55, right: cx + r * 0.55, top: cy - r * 0.2, bottom: cy + r * 0.2 }
+        const text = document.createRange()
+        text.selectNodeContents(document.querySelector('h1')!)
+        const things = [...text.getClientRects(), ...[...document.querySelectorAll('.top, .pics, .folder, .lede')].map((el) => el.getBoundingClientRect())]
+        return things.filter((b) => b.left < eyes.right && b.right > eyes.left && b.top < eyes.bottom && b.bottom > eyes.top).length
+      })
+      expect(over, path).toBe(0)
+    }
+  })
+
 test('without scripts the texts and links are there', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
