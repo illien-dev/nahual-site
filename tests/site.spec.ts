@@ -97,6 +97,54 @@ test('going to another page is one movement', async ({ page }) => {
   expect(await page.evaluate(() => sessionStorage.getItem('swap'))).toBe('true')
 })
 
+test('the mark of the current page slides under the words of the header', async ({ page }) => {
+  await page.addInitScript(() =>
+    addEventListener('pagereveal', async (event) => {
+      if (!event.viewTransition) return
+      await event.viewTransition.ready
+      const moves = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition'))
+      const at = (end: boolean) => {
+        for (const move of moves) {
+          move.pause()
+          move.currentTime = end ? (move.effect!.getComputedTiming().endTime as number) - 0.01 : 0
+        }
+        return ['here', 'word-1', 'word-2', 'word-3'].map((name) => {
+          const { transform, zIndex } = getComputedStyle(document.documentElement, `::view-transition-group(${name})`)
+          return { x: Math.round(new DOMMatrix(transform).e), zIndex: Number(zIndex) }
+        })
+      }
+      Object.assign(globalThis, { seen: [at(false), at(true)] })
+      for (const move of moves) move.finish()
+    }),
+  )
+  await page.goto('/privacy/')
+  await page.getByRole('banner').getByRole('link', { name: 'Formats' }).click()
+  const seen = await (await page.waitForFunction(() => (globalThis as any).seen as { x: number; zIndex: number }[][] | undefined)).jsonValue()
+  const [[mark, ...words], [last, ...still]] = seen as [{ x: number; zIndex: number }[], { x: number; zIndex: number }[]]
+  expect(mark!.x - last!.x).toBeGreaterThan(100)
+  expect(still).toEqual(words)
+  for (const word of words) expect(word.zIndex).toBeGreaterThan(mark!.zIndex)
+})
+
+test('the header changes at once with the language', async ({ page }) => {
+  await page.addInitScript(() =>
+    addEventListener('pagereveal', async (event) => {
+      if (!event.viewTransition) return
+      await event.viewTransition.ready
+      const parts = document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement).filter((part) => part?.startsWith('::view-transition'))
+      const old = ['top', 'here', 'word-1'].map((name) => getComputedStyle(document.documentElement, `::view-transition-old(${name})`).opacity)
+      Object.assign(globalThis, { seen: { moving: parts.filter((part) => !part!.includes('(root)')), old } })
+    }),
+  )
+  await page.goto('/formats/')
+  for (const language of ['Español', 'English']) {
+    await page.getByRole('banner').getByRole('link', { name: language }).click()
+    await expect(page.locator('html')).toHaveAttribute('lang', language === 'English' ? 'en' : 'es')
+    const seen = await page.waitForFunction(() => (globalThis as any).seen as unknown)
+    expect(await seen.jsonValue(), language).toEqual({ moving: [], old: ['0', '0', '0'] })
+  }
+})
+
 test('without animations everything is there and still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const path of ['/', '/formats/', '/install/']) {

@@ -13,6 +13,8 @@
   addEventListener('pagereveal', (event) => {
     if (!event.viewTransition) return
     root.classList.add('moved')
+    const from = globalThis.navigation?.activation?.from?.url
+    if (from && new URL(from).pathname.startsWith('/es/') !== (root.lang === 'es')) root.classList.add('translated')
     try {
       const [x, y] = sessionStorage.from.split(' ')
       root.style.setProperty('--x', `${x}px`)
