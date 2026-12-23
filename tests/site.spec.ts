@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { expect, type Page, test } from '@playwright/test'
 
 const PAGES = {
@@ -109,4 +110,9 @@ test('the first visit is light, and nobody else hears about it', async ({ page }
   expect(sum(/\.js$/), 'scripts').toBeLessThan(60_000)
   expect(sum(/\.woff2$/), 'letters').toBeLessThan(16_000)
   expect(sum(/\/art\//), 'pictures').toBeLessThan(180_000)
+})
+
+test('Cloudflare moves no page to another address, which would break what it loads', () => {
+  const dist = fileURLToPath(new URL('../dist', import.meta.url))
+  expect(globSync('**/*.html', { cwd: dist }).filter((file) => !/(^|[\\/])(index|404)\.html$/.test(file))).toEqual([])
 })
