@@ -64,6 +64,31 @@ test('a browser in Spanish gets Spanish, unless the person chooses English', asy
   await context.close()
 })
 
+for (const path of ['/', '/formats/', '/install/'])
+  test(`the ears of the logos on ${path} hide in the face while they sleep`, async ({ page }) => {
+    await page.goto(path)
+    await page.waitForTimeout(1200)
+    const logos = await page.evaluate(() =>
+      [...document.querySelectorAll<SVGElement>('.logo')].filter((logo) => logo.checkVisibility()).map((logo) => {
+        const ear = logo.querySelector('.ear')!
+        const half = ear.previousElementSibling!
+        const settle = () => logo.getAnimations({ subtree: true }).forEach((animation) => animation.finish())
+        logo.classList.add('awake')
+        settle()
+        const above = () => (half.getBoundingClientRect().top - ear.getBoundingClientRect().top) / logo.getBoundingClientRect().height
+        const awake = above()
+        logo.classList.remove('awake')
+        const goes = ear.getAnimations().some((animation) => (animation as CSSTransition).transitionProperty === 'scale')
+        settle()
+        const [face, hidden] = [half, ear].map((part) => part.getBoundingClientRect())
+        const out = Math.max(face!.left - hidden!.left, face!.top - hidden!.top, hidden!.right - face!.right, hidden!.bottom - face!.bottom)
+        return { awake: awake > 0.05, goes, hidden: out < 0.1 }
+      }),
+    )
+    expect(logos.length).toBeGreaterThan(0)
+    expect(logos).toEqual(logos.map(() => ({ awake: true, goes: true, hidden: true })))
+  })
+
 test('going to another page is one movement', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => addEventListener('pageswap', (event) => sessionStorage.setItem('swap', String(!!event.viewTransition))))

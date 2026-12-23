@@ -164,7 +164,8 @@ button {
   height: 0;
 }
 
-/* The drawings of `art/`. `loop.ts` tells them where to look, and when to blink and move an ear. */
+/* The drawings of `art/`. `loop.ts` tells them where to look, and when to blink and move an ear.
+   Their ears are groups: `.ear` alone would also reach the one of the logo, which is a path. */
 .eyes {
   translate: calc(var(--ex, 0) * 16px) calc(var(--ey, 0) * 12px);
   transition: translate 0.5s var(--out);
@@ -173,7 +174,7 @@ button {
   }
 }
 .lid,
-.ear {
+g.ear {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
@@ -181,7 +182,7 @@ button {
   scale: 1 var(--lid, 1);
   transition: scale 0.11s;
 }
-.ear {
+g.ear {
   transform-origin: 60% 100%;
   rotate: var(--ear, 0deg);
   transition: rotate 0.22s ease-in-out;
