@@ -89,6 +89,38 @@ for (const path of ['/', '/formats/', '/install/'])
     expect(logos).toEqual(logos.map(() => ({ awake: true, goes: true, hidden: true })))
   })
 
+test('the two eyes of the big logo follow the pointer at once', async ({ page }) => {
+  await page.goto('/')
+  const big = page.locator('.big')
+  await big.evaluate((logo) => logo.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await expect(big).toHaveClass(/awake/)
+  await page.waitForTimeout(1200)
+  const { x, y, width, height } = (await big.boundingBox())!
+  await page.mouse.move(x - 200, y + height / 2)
+  await page.waitForTimeout(1200)
+  await big.evaluate((logo) => {
+    const eyes = [logo.querySelector('.l circle')!, logo.querySelector('.slit')!]
+    const at = () => eyes.map((eye) => eye.getBoundingClientRect()).map((box) => box.x + box.width / 2)
+    const start = at()
+    const seen: number[][] = []
+    Object.assign(window, { seen })
+    const look = () => {
+      seen.push(at().map((now, i) => now - start[i]!))
+      requestAnimationFrame(look)
+    }
+    look()
+  })
+  // It never stops for long, as a hand does.
+  for (let i = 0; i <= 40; i++) {
+    await page.mouse.move(x - 200 + ((width + 400) * i) / 40, y + height / 2)
+    await page.waitForTimeout(16)
+  }
+  await page.waitForTimeout(1000)
+  const seen = await page.evaluate(() => (window as unknown as { seen: [number, number][] }).seen)
+  expect(Math.max(...seen.map(([left]) => left))).toBeGreaterThan(15)
+  expect(Math.max(...seen.map(([left, right]) => Math.abs(left - right)))).toBeLessThan(0.5)
+})
+
 test('going to another page is one movement', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => addEventListener('pageswap', (event) => sessionStorage.setItem('swap', String(!!event.viewTransition))))
