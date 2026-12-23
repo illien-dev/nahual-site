@@ -57,7 +57,7 @@ const links = (['formats', 'install', 'privacy'] as const).map((name) => ({ name
   <a class="brand" href={paths.home} aria-current={page === 'home' ? 'page' : undefined}><Logo /><span>nahual</span></a>
   <button class="menu" type="button" popovertarget="nav" aria-label={t.menu}><i></i></button>
   <nav id="nav" popover aria-label={t.menu}>
-    {links.map(({ name, href, label }) => <a href={href} aria-current={page === name ? 'page' : undefined}>{label}</a>)}
+    {links.map(({ name, href, label }) => <a href={href} aria-current={page === name ? 'page' : undefined}><span>{label}</span></a>)}
     <a class="lang" href={page ? PATHS[other][page] : PATHS[other].home} lang={other} hreflang={other} data-lang={other}>{t.other}</a>
   </nav>
   <Store label={t.add} small />

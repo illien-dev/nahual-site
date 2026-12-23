@@ -361,6 +361,7 @@ g.ear {
   margin: 12px auto 0;
   padding: 0 10px 0 12px;
   view-transition-name: top;
+  view-transition-class: bar;
 }
 .brand {
   display: flex;
@@ -414,11 +415,8 @@ g.ear {
         transition: 0.35s var(--out);
       }
     }
-    &[aria-current] {
-      view-transition-name: here;
-      &::before {
-        background: var(--hover);
-      }
+    &[aria-current]::before {
+      background: var(--hover);
     }
   }
 }
@@ -450,6 +448,25 @@ g.ear {
     width: auto;
     height: auto;
     overflow: visible;
+  }
+  /* From one page to the next, the mark of the current one slides under the words, which stay where they are. */
+  .top nav a {
+    &[aria-current]::before {
+      view-transition-name: here;
+      view-transition-class: bar;
+    }
+    span {
+      view-transition-class: bar word;
+    }
+    &:nth-child(1) span {
+      view-transition-name: word-1;
+    }
+    &:nth-child(2) span {
+      view-transition-name: word-2;
+    }
+    &:nth-child(3) span {
+      view-transition-name: word-3;
+    }
   }
 }
 @media (width < 861px) {
@@ -1854,6 +1871,22 @@ footer {
   }
   ::view-transition-group(here) {
     z-index: 3;
+  }
+  ::view-transition-old(here),
+  ::view-transition-new(here) {
+    height: 100%;
+  }
+  ::view-transition-group(.word) {
+    z-index: 4;
+  }
+  /* In another language every word is different, so the bar changes at once. */
+  .translated::view-transition-group(.bar),
+  .translated::view-transition-old(.bar),
+  .translated::view-transition-new(.bar) {
+    animation: none;
+  }
+  .translated::view-transition-old(.bar) {
+    opacity: 0;
   }
   ::view-transition-old(root) {
     animation: away 0.35s var(--in) both;
