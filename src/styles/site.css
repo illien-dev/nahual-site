@@ -143,10 +143,19 @@ button {
     background: none;
   }
 }
+.figure {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Where the figure is. Its color is less strong where there is text over it. */
 .face {
   position: absolute;
   z-index: -1;
   aspect-ratio: 1;
+  color: light-dark(#eadcc8, #3f3650);
   pointer-events: none;
 }
 .art {
@@ -1654,6 +1663,27 @@ footer {
   }
 }
 
+/* The figure looks out from behind the pictures, over the second column of them. */
+@media (width >= 1181px) {
+  .hero {
+    h1 {
+      max-width: calc((100% - 16px) * 2 / 3);
+      font-size: clamp(2.75rem, 7.85vw - 2.2rem, 4.4rem);
+    }
+    .face {
+      --size: clamp(280px, 24vw, 340px);
+      position: static;
+      grid-area: 1 / 1;
+      place-self: end;
+      width: var(--size);
+      margin: 0 calc((100% - 16px) / 6 - var(--size) / 2) calc(var(--size) * -0.4) 0;
+      color: light-dark(#e0cbab, #57496f);
+    }
+    h1 {
+      grid-area: 1 / 1;
+    }
+  }
+}
 @media (width < 1181px) {
   .hero,
   .weigh {
