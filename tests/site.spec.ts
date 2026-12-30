@@ -262,5 +262,8 @@ test('the first visit is light, and nobody else hears about it', async ({ page }
 
 test('Cloudflare moves no page to another address, which would break what it loads', () => {
   const dist = fileURLToPath(new URL('../dist', import.meta.url))
-  expect(globSync('**/*.html', { cwd: dist }).filter((file) => !/(^|[\\/])(index|404)\.html$/.test(file))).toEqual([])
+  const moved = globSync('**/*.html', { cwd: dist }).filter((file) => !/(^|[\\/])(index|404)\.html$/.test(file))
+  // Except the file that Google Search Console looks for, which has a rule of its own to stay where it is.
+  expect(moved).toEqual(['google2e07f5dd637fe47d.html'])
+  expect(readFileSync(`${dist}/_redirects`, 'utf8')).toContain('\n/google2e07f5dd637fe47d.html /google2e07f5dd637fe47d/ 200\n')
 })
